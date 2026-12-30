@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore | Product Details</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Outer Page Card */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background-color: #ffffff;
+      border: 2px solid #4a6b8a;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Header Section */
+    header {
+      background-color: #1f3347;
+      color: #ffffff;
+      padding: 24px 30px 18px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #d6e2ed;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #25405c;
+      padding: 12px 30px;
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #93c5fd;
+    }
+
+    /* Main Product Content */
+    .product-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 36px 40px;
+      border: 2px solid #b8cbd9;
+      border-radius: 12px;
+      margin: 24px;
+    }
+
+    /* Left Column: Pure CSS Laptop Illustration */
+    .product-image {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+    }
+
+    .laptop-screen-frame {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 16 / 10;
+      background-color: #111827;
+      border: 4px solid #cbd5e1;
+      border-radius: 10px 10px 0 0;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .laptop-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9, #38bdf8);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wallpaper-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(160deg, #99f6e4 0%, #38bdf8 55%, #0369a1 100%);
+      box-shadow: inset -8px -8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .laptop-base {
+      width: 112%;
+      max-width: 425px;
+      height: 14px;
+      background: linear-gradient(to bottom, #e2e8f0, #94a3b8);
+      border-radius: 2px 2px 10px 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Right Column: Product Details */
+    .product-details {
+      flex: 1;
+    }
+
+    .product-details h2 {
+      font-size: 1.75rem;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-style: italic;
+      color: #4b5563;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .product-details h3 {
+      font-size: 1.15rem;
+      color: #1f2937;
+      margin-bottom: 10px;
+    }
+
+    .specs-list {
+      list-style-type: disc;
+      margin-left: 20px;
+      margin-bottom: 24px;
+      color: #374151;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    /* Price and Buttons Row */
+    .purchase-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .price {
+      font-size: 1.65rem;
+      font-weight: bold;
+      color: #c26430;
+      margin-right: 8px;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-buy {
+      background-color: #1976d2;
+    }
+
+    .btn-cart {
+      background-color: #f08c1a;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 720px) {
+      .product-section {
+        flex-direction: column;
+        padding: 24px;
+        gap: 28px;
+      }
+
+      .laptop-base {
+        width: 106%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>TechStore | Product Details</h1>
+      <p>Explore specifications and offers on our latest devices</p>
+    </header>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#offers">Offers</a>
+      <a href="#support">Support</a>
+    </nav>
+
+    <main class="product-section">
+      <!-- Laptop Illustration -->
+      <div class="product-image">
+        <div class="laptop-screen-frame">
+          <div class="laptop-screen">
+            <div class="wallpaper-circle"></div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-details">
+        <h2>UltraBook Pro 14</h2>
+        <p class="tagline">Lightweight performance laptop</p>
+
+        <h3>Specifications</h3>
+        <ul class="specs-list">
+          <li>16 GB RAM | 512 GB SSD</li>
+          <li>14-inch Full HD display</li>
+          <li>Long battery life</li>
+          <li>1-year manufacturer warranty</li>
+        </ul>
+
+        <div class="purchase-row">
+          <span class="price">&#8377;84,900</span>
+          <button class="btn btn-buy">Buy Now</button>
+          <button class="btn btn-cart">Add to Cart</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
